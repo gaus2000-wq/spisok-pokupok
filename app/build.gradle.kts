@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "ru.pavel.spisokpokupok"
     compileSdk = 34
-
+}
     defaultConfig {
         applicationId = "ru.pavel.spisokpokupok"
         minSdk = 24
