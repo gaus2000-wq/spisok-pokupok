@@ -1,4 +1,12 @@
 plugins {
+    id("com.android.application") version "8.5.0" apply false
+    id("org.jetbrains.kotlin.android") version "1.9.24" apply false
+}
+Используйте код с осторожностью.
+Проверь файл внутри папки app — по пути spisok-pokupok / app / build.gradle.kts:
+Замени всё его содержимое целиком на этот готовый текст:
+kotlin
+plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
