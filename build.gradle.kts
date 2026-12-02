@@ -1,4 +1,11 @@
-plugins {
-    id("com.android.application") version "8.5.0" apply false
-    id("org.jetbrains.kotlin.android") version "1.9.24" apply false
-}
+android {
+    namespace = "ru.pavel.spisokpokupok"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "ru.pavel.spisokpokupok"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+    }
