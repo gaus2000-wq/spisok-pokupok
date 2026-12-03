@@ -99,8 +99,7 @@ fun ShoppingListScreen() {
             val matches = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
             val spokenText = matches?.firstOrNull() ?: ""
             if (spokenText.isNotBlank()) {
-                val parts = spokenText.split(Regex("[,;]|\\s+и\\s+"))
-                parts.forEach { part -> addProduct(part) }
+                val parts = spokenText.split(Regex("[,;.]|\\s+запятая\\s+|\\s+точка\\s+|\\s+и\\s+", RegexOption.IGNORE_CASE))
             }
         }
     }
