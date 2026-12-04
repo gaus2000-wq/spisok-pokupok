@@ -253,7 +253,7 @@ fun addProductsBatch(rawNames: List<String>) {
                 placeholder = {
                     Text(
                         text = if (selectedTab == 0) "Продукты..." else "Лекарства, хозтовары... ",
-                        fontSize = 16.sp,ъо
+                        fontSize = 16.sp,
                         maxLines = 1
                     )
                 },
