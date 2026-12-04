@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.RoundedCornerShФвape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -73,23 +73,33 @@ fun ShoppingListScreen() {
         prefs.edit().putString("saved_list_v2", serialized).apply()
     }
 
-    fun addProduct(rawName: String) {
-        val clean = rawName.trim().replace("|", "")
-            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
-        if (clean.isEmpty()) return
+fun addProductsBatch(rawNames: List<String>) {
+        val cleanList = rawNames.mapNotNull { raw ->
+            val clean = raw.trim().replace("|", "")
+                .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+            clean.ifEmpty { null }
+        }
+        if (cleanList.isEmpty()) return
 
-        val newItem = ShopItem(System.nanoTime(), selectedTab, clean, false)
-        updateAndSave(listOf(newItem) + itemsList)
+        val baseTime = System.nanoTime()
+        val newItems = cleanList.mapIndexed { index, name ->
+            ShopItem(baseTime + index, selectedTab, name, false)
+        }
+        updateAndSave(newItems + itemsList)
 
         if (selectedTab == 0) {
-            val updated = historyFood + clean
+            val updated = historyFood + cleanList
             historyFood = updated
             prefs.edit().putStringSet("history_food", updated).apply()
         } else {
-            val updated = historyOther + clean
+            val updated = historyOther + cleanList
             historyOther = updated
             prefs.edit().putStringSet("history_other", updated).apply()
         }
+    }
+
+    fun addProduct(rawName: String) {
+        addProductsBatch(listOf(rawName))
     }
 
     val voiceLauncher = rememberLauncherForActivityResult(
@@ -99,11 +109,13 @@ fun ShoppingListScreen() {
             val matches = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
             val spokenText = matches?.firstOrNull() ?: ""
             if (spokenText.isNotBlank()) {
-                val parts = spokenText.split(Regex("[,;.]|\\s+запятая\\s+|\\s+точка\\s+|\\s+и\\s+", RegexOption.IGNORE_CASE))
+                val parts = spokenText.split(
+                    Regex("[,;.]|\\s+запятая\\s+|\\s+точка\\s+|\\s+и\\s+", RegexOption.IGNORE_CASE)
+                )
+                addProductsBatch(parts)
             }
         }
     }
-
     val bgColor = if (isDarkTheme) Color(0xFF121212) else Color(0xFFF7F7F7)
     val cardColor = if (isDarkTheme) Color(0xFF1E1E1E) else Color(0xFFFFFFFF)
     val textColor = if (isDarkTheme) Color(0xFFFFFFFF) else Color(0xFF111111)
