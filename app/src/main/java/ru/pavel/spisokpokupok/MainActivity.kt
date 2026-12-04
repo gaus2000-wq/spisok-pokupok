@@ -252,8 +252,8 @@ fun addProductsBatch(rawNames: List<String>) {
                 onValueChange = { inputText = it },
                 placeholder = {
                     Text(
-                        text = if (selectedTab == 0) "Продукты..." else "Аптека, электроды...",
-                        fontSize = 16.sp,
+                        text = if (selectedTab == 0) "Продукты..." else "Лекарства, хозтовары... ",
+                        fontSize = 16.sp,ъо
                         maxLines = 1
                     )
                 },
@@ -324,7 +324,7 @@ fun addProductsBatch(rawNames: List<String>) {
                     text = if (selectedTab == 0)
                         "Раздел «Продукты» пуст.\nНапишите товар сверху или нажмите «Голос»"
                     else
-                        "Раздел «Другое» пуст.\nДобавьте лекарства, электроды или диски",
+                        "Раздел «Другое» пуст.\nДобавьте лекарства или хозтовары",
                     fontSize = 19.sp,
                     color = Color.Gray,
                     textAlign = TextAlign.Center,
