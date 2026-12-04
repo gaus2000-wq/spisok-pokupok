@@ -349,10 +349,10 @@ fun addProductsBatch(rawNames: List<String>) {
                                 updateAndSave(updated)
                             }
                     ) {
-                        Row(
+Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                                .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
@@ -367,7 +367,19 @@ fun addProductsBatch(rawNames: List<String>) {
                                 fontSize = 22.sp,
                                 fontWeight = if (item.isBought) FontWeight.Normal else FontWeight.Medium,
                                 color = if (item.isBought) Color.Gray else textColor,
-                                textDecoration = if (item.isBought) TextDecoration.LineThrough else TextDecoration.None
+                                textDecoration = if (item.isBought) TextDecoration.LineThrough else TextDecoration.None,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                text = "✕",
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Gray.copy(alpha = 0.7f),
+                                modifier = Modifier
+                                    .clickable {
+                                        updateAndSave(itemsList.filter { it.id != item.id })
+                                    }
+                                    .padding(horizontal = 12.dp, vertical = 6.dp)
                             )
                         }
                     }
