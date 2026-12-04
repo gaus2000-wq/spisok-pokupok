@@ -252,7 +252,7 @@ fun addProductsBatch(rawNames: List<String>) {
                 onValueChange = { inputText = it },
                 placeholder = {
                     Text(
-                        text = if (selectedTab == 0) "Продукты..." else "Лекарства, хозтовары... ",
+                        text = if (selectedTab == 0) "Продукты..." else "Лекарства или хозтовары...",
                         fontSize = 16.sp,
                         maxLines = 1
                     )
